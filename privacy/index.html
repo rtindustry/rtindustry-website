@@ -130,7 +130,7 @@
     <section class="legal-hero">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="updated">Ultimo aggiornamento: 5 novembre 2026</p>
+            <p class="updated">Ultimo aggiornamento: 26 dicembre 2026</p>
         </div>
     </section>
 
@@ -196,8 +196,9 @@
             <h3>2.3 Site Manager (servizio online di gestione delle licenze)</h3>
             <p>Il Site Manager è il servizio online, raggiungibile all'indirizzo licenze.rtindustry.it, con cui RTIndustry verifica le licenze e con cui clienti e reseller consultano le proprie installazioni. Tratta i seguenti dati:</p>
             <ul>
-                <li><strong>Credenziali utente:</strong> username e password (quest'ultima conservata con hash bcrypt)</li>
-                <li><strong>Log eventi:</strong> registrazioni di attività di sistema (validazione licenze, heartbeat, errori)</li>
+                <li><strong>Credenziali utente:</strong> username, password (conservata con hash bcrypt) ed email, usata per inviare il codice di verifica a ogni accesso</li>
+                <li><strong>Log eventi:</strong> registrazioni di attività di sistema (validazione licenze, heartbeat, errori) e accessi alla dashboard e all'Area Clienti, anche non riusciti, con data, indirizzo IP e browser usato</li>
+                <li><strong>Registro delle visite:</strong> indirizzo IP, data e ora, pagina richiesta, esito e browser o programma usato, per riconoscere e bloccare gli attacchi. In caso di attacco i registri che servono come prova si conservano fino alla chiusura del caso e possono essere consegnati alle autorità</li>
                 <li><strong>Dati licenze:</strong> chiave di licenza, stato, scadenza, numero massimo di macchine, moduli compresi</li>
                 <li><strong>Archivio aziendale</strong> (solo se attivato dal cliente): blocchi cifrati illeggibili per RTIndustry e metadati tecnici necessari a smistarli (tipo di dato, identificativo casuale del record, numero di sequenza, postazione di provenienza, data, dimensione)</li>
             </ul>
@@ -210,7 +211,7 @@
             <ul>
                 <li><strong>Consenso</strong> (art. 6.1.a): per le comunicazioni inviate volontariamente via email e per i dati di contatto facoltativi indicati nella configurazione guidata del software</li>
                 <li><strong>Esecuzione contrattuale</strong> (art. 6.1.b): per la validazione delle licenze, la telemetria produttiva e la fornitura del servizio</li>
-                <li><strong>Legittimo interesse</strong> (art. 6.1.f): per la sicurezza del sistema, il debug e il miglioramento del prodotto</li>
+                <li><strong>Legittimo interesse</strong> (art. 6.1.f): per la sicurezza del sistema (compresi i registri degli accessi e delle visite), il debug e il miglioramento del prodotto</li>
             </ul>
 
             <h2>4. Finalità del trattamento</h2>
@@ -244,6 +245,14 @@
                         <td>24 mesi</td>
                     </tr>
                     <tr>
+                        <td>Registro delle visite del Site Manager</td>
+                        <td>30 giorni</td>
+                    </tr>
+                    <tr>
+                        <td>Registri tecnici degli accessi al server</td>
+                        <td>Circa 6 mesi</td>
+                    </tr>
+                    <tr>
                         <td>Credenziali utente Site Manager</td>
                         <td>Fino a cancellazione dell'account</td>
                     </tr>
@@ -267,6 +276,7 @@
             <ul>
                 <li><strong>GitHub, Inc.</strong> (hosting del sito web tramite GitHub Pages) — server situati negli Stati Uniti, con adeguate garanzie ai sensi dell'art. 46 GDPR (Standard Contractual Clauses)</li>
                 <li><strong>Fornitore di infrastruttura cloud</strong> (hosting del Site Manager) — data center situati nell'Unione Europea</li>
+                <li><strong>Fornitore delle copie di sicurezza</strong> — copie cifrate dei registri, conservate in data center situati nell'Unione Europea</li>
                 <li><strong>Fornitore del servizio di posta elettronica</strong> (caselle @rtindustry.it) — server situati nell'Unione Europea</li>
                 <li><strong>Reseller autorizzati</strong> — possono accedere ai dati delle installazioni a loro assegnate tramite il Site Manager, limitatamente al ruolo di assistenza e gestione licenze</li>
             </ul>
@@ -303,6 +313,7 @@
                 <li><strong>Account personali</strong> — sulla postazione ogni operatore accede con il proprio account e le operazioni sono registrate nel registro attività</li>
                 <li><strong>Cifratura dell'archivio aziendale sulla postazione</strong> — AES-256-GCM con una chiave che resta al cliente (codice di recupero stampato), mai trasmessa a RTIndustry</li>
                 <li><strong>Autenticazione JWT</strong> — accesso al Site Manager protetto da token con scadenza</li>
+                <li><strong>Verifica in due passaggi</strong> — per entrare nel Site Manager servono la password e un codice inviato via email</li>
                 <li><strong>Controllo accessi (RBAC)</strong> — ruoli differenziati (admin, reseller, viewer) con permessi granulari</li>
             </ul>
 

@@ -130,7 +130,7 @@
     <section class="legal-hero">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: 5 November 2026</p>
+            <p class="updated">Last updated: 26 December 2026</p>
         </div>
     </section>
 
@@ -196,8 +196,9 @@
             <h3>2.3 Site Manager (online license management service)</h3>
             <p>The Site Manager is the online service, available at licenze.rtindustry.it, through which RTIndustry verifies licenses and customers and resellers consult their installations. It processes the following data:</p>
             <ul>
-                <li><strong>User credentials:</strong> username and password (the latter stored as a bcrypt hash)</li>
-                <li><strong>Event log:</strong> records of system activity (license validation, heartbeat, errors)</li>
+                <li><strong>User credentials:</strong> username, password (stored as a bcrypt hash) and email, used to send the verification code at each sign-in</li>
+                <li><strong>Event log:</strong> records of system activity (license validation, heartbeat, errors) and sign-ins to the dashboard and the Customer Area, including failed ones, with date, IP address and browser used</li>
+                <li><strong>Visit log:</strong> IP address, date and time, page requested, outcome and browser or program used, to detect and block attacks. In the event of an attack, the logs needed as evidence are kept until the case is closed and may be handed over to the authorities</li>
                 <li><strong>License data:</strong> license key, status, expiry date, maximum number of machines, included modules</li>
                 <li><strong>Company archive</strong> (only if activated by the customer): encrypted blocks that RTIndustry cannot read and the technical metadata needed to forward them (data type, random record identifier, sequence number, source workstation, date, size)</li>
             </ul>
@@ -210,7 +211,7 @@
             <ul>
                 <li><strong>Consent</strong> (Art. 6(1)(a)): for communications sent voluntarily by email and for the optional contact data entered in the software's setup wizard</li>
                 <li><strong>Performance of a contract</strong> (Art. 6(1)(b)): for license validation, production telemetry and provision of the service</li>
-                <li><strong>Legitimate interest</strong> (Art. 6(1)(f)): for system security, debugging and product improvement</li>
+                <li><strong>Legitimate interest</strong> (Art. 6(1)(f)): for system security (including sign-in and visit logs), debugging and product improvement</li>
             </ul>
 
             <h2>4. Purposes of processing</h2>
@@ -244,6 +245,14 @@
                         <td>24 months</td>
                     </tr>
                     <tr>
+                        <td>Site Manager visit log</td>
+                        <td>30 days</td>
+                    </tr>
+                    <tr>
+                        <td>Technical logs of access to the server</td>
+                        <td>About 6 months</td>
+                    </tr>
+                    <tr>
                         <td>Site Manager user credentials</td>
                         <td>Until the account is deleted</td>
                     </tr>
@@ -267,6 +276,7 @@
             <ul>
                 <li><strong>GitHub, Inc.</strong> (website hosting via GitHub Pages) — servers located in the United States, with appropriate safeguards under Art. 46 GDPR (Standard Contractual Clauses)</li>
                 <li><strong>Cloud infrastructure provider</strong> (Site Manager hosting) — data centers located in the European Union</li>
+                <li><strong>Backup provider</strong> — encrypted copies of the logs, stored in data centers located in the European Union</li>
                 <li><strong>Email service provider</strong> (@rtindustry.it mailboxes) — servers located in the European Union</li>
                 <li><strong>Authorized resellers</strong> — they can access the data of the installations assigned to them through the Site Manager, limited to support and license management</li>
             </ul>
@@ -303,6 +313,7 @@
                 <li><strong>Personal accounts</strong> — on the workstation each operator signs in with their own account and operations are recorded in the activity log</li>
                 <li><strong>Company archive encrypted on the workstation</strong> — AES-256-GCM with a key that stays with the customer (printed recovery code), never sent to RTIndustry</li>
                 <li><strong>JWT authentication</strong> — access to the Site Manager protected by tokens with an expiry</li>
+                <li><strong>Two-step verification</strong> — signing in to the Site Manager requires the password and a code sent by email</li>
                 <li><strong>Access control (RBAC)</strong> — differentiated roles (admin, reseller, viewer) with granular permissions</li>
             </ul>
 
