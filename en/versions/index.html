@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RTIndustry versions and release notes | RTIndustry</title>
-    <meta name="description" content="RTIndustry versions and what is new in each one. Latest version: 2.12.0.">
+    <meta name="description" content="RTIndustry versions and what is new in each one. Latest version: 2.13.0.">
     <link rel="canonical" href="https://www.rtindustry.it/en/versions/">
     <link rel="alternate" hreflang="it" href="https://www.rtindustry.it/versioni/">
     <link rel="alternate" hreflang="en" href="https://www.rtindustry.it/en/versions/">
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:locale:alternate" content="it_IT">
     <meta property="og:title" content="RTIndustry versions and release notes | RTIndustry">
-    <meta property="og:description" content="RTIndustry versions and what is new in each one. Latest version: 2.12.0.">
+    <meta property="og:description" content="RTIndustry versions and what is new in each one. Latest version: 2.13.0.">
     <meta property="og:url" content="https://www.rtindustry.it/en/versions/">
     <meta property="og:image" content="https://www.rtindustry.it/img/og/iperammortamento-en.png">
     <meta property="og:image:secure_url" content="https://www.rtindustry.it/img/og/iperammortamento-en.png">
@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="RTIndustry — Italy's 2026 hyper-depreciation: Industry 4.0 interconnection of the machine with the ERP, two-way data exchange and evidence for the expert.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="RTIndustry versions and release notes | RTIndustry">
-    <meta name="twitter:description" content="RTIndustry versions and what is new in each one. Latest version: 2.12.0.">
+    <meta name="twitter:description" content="RTIndustry versions and what is new in each one. Latest version: 2.13.0.">
     <meta name="twitter:image" content="https://www.rtindustry.it/img/og/iperammortamento-en.png">
     <meta name="twitter:image:alt" content="RTIndustry — Italy's 2026 hyper-depreciation: Industry 4.0 interconnection of the machine with the ERP, two-way data exchange and evidence for the expert.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -33,7 +33,7 @@
     <link rel="icon" href="../../favicon.ico" type="image/x-icon">
     <link href="../../css/common.css" rel="stylesheet">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"RTIndustry versions and release notes | RTIndustry","description":"RTIndustry versions and what is new in each one. Latest version: 2.12.0.","url":"https://www.rtindustry.it/en/versions/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RTIndustry","url":"https://www.rtindustry.it/"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":"RTIndustry versions and release notes | RTIndustry","description":"RTIndustry versions and what is new in each one. Latest version: 2.13.0.","url":"https://www.rtindustry.it/en/versions/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RTIndustry","url":"https://www.rtindustry.it/"}}
     </script>
 </head>
 <body>
@@ -61,15 +61,20 @@
         <div class="container">
             <div class="docs-breadcrumb"><a href="../">RTIndustry</a><span>/</span><a href="./">Versions</a></div>
             <h1>Versions and release notes</h1>
-            <p>What changes in each RTIndustry version. Latest version: <strong>2.12.0</strong>.</p>
+            <p>What changes in each RTIndustry version. Latest version: <strong>2.13.0</strong>.</p>
         </div>
     </header>
 
     <main class="versioni-pagina">
         <div class="container">
             <div class="box-nota">Updates are installed from the software: <strong>Settings › Updates</strong> shows the new version with its notes and installs it with one click, after a backup, going back by itself to the previous version if something goes wrong. Every package is digitally signed by RTIndustry. Release notes below are written in Italian. To try the software: <a href="../free-trial/">free trial</a>.</div>
+            <article class="versione" id="v2-13-0">
+                <h2>2.13.0 <span class="versione-ultima">latest</span></h2>
+                <div class="versione-titolo">FANUC: serie riconosciuta da sola e allarmi PMC</div>
+                <div class="versione-note" lang="it"><ul><li><strong>FANUC, serie riconosciuta da sola</strong>: la prova di connessione legge il tipo di controllo e, se la serie impostata è un'altra, propone quella giusta con un tocco (procedura guidata e Impostazioni). L'autodiagnosi ha la nuova voce «Serie del CNC» e avvisa quando la serie sbagliata fa leggere male gli stati (per esempio una macchina che lavora mostrata in pausa).</li><li><strong>FANUC, allarme PMC</strong>: se il controllo segnala un allarme PMC e il programma non è in esecuzione, la macchina risulta in allarme e non più ferma o in pausa. Gli avvisi (batteria, ventola, encoder…) continuano a non essere allarmi. Il comportamento segue la documentazione del controllo: se un allarme del costruttore non compare, scrivete all'assistenza.</li></ul></div>
+            </article>
             <article class="versione" id="v2-12-0">
-                <h2>2.12.0 <span class="versione-ultima">latest</span></h2>
+                <h2>2.12.0</h2>
                 <div class="versione-titolo">Spazio dei dati e storico degli allarmi</div>
                 <div class="versione-note" lang="it"><ul><li><strong>Limite di spazio per database e backup</strong> (Impostazioni › Servizi, energia e licenza › Database): una barra mostra quanto occupano database e backup. Lasciato vuoto il limite è automatico (15% del disco, da 2 a 10 GB: circa 9,6 GB su un tablet da 64 GB), oppure si imposta da 1 a 2000 GB. Oltre il limite il programma libera spazio da solo, fermandosi appena rientra: prima i backup più vecchi (ne restano almeno 2), poi la registrazione dei valori e la linea del tempo (fino a 7 giorni), gli allarmi e il registro del gestionale (fino a 30 giorni). <strong>Storico di produzione, work order, turni e registro dell'interconnessione non vengono mai cancellati.</strong> Ogni riduzione compare nella linea del tempo e nell'autodiagnosi (nuova voce «Spazio dei dati»).</li><li><strong>Storico degli allarmi per un anno</strong> invece di 30 giorni, con il nuovo periodo «1 anno» nei filtri: si vedono i guasti che si ripetono e si programma meglio la manutenzione. Gli allarmi già cancellati prima dell'aggiornamento non tornano: lo storico si allunga da qui in avanti.</li><li><strong>Meno copie sul PC con la copia in rete</strong>: se è impostata la copia dei backup su un altro disco o su un NAS e la copia riesce, sul PC restano gli ultimi 2 backup e la serie completa (7 giorni + 4 domeniche) sta nella cartella. Se la copia non riesce, sul PC si torna subito alla serie completa.</li><li><strong>«Prova la cartella»</strong>: dice subito se il servizio riesce a scrivere nella cartella dei backup (con i suoi permessi, non con quelli di chi è collegato) e, se no, perché: permessi della condivisione, percorso, unità di rete.</li><li>Le copie di sicurezza fatte prima di ogni aggiornamento del database non venivano mai cancellate e si accumulavano a ogni aggiornamento: ora si tengono le ultime 2.</li><li>Il file del database si compatta di notte, solo a macchina non in lavorazione e con spazio libero sufficiente; il file temporaneo del database resta sotto i 64 MB.</li></ul></div>
             </article>
